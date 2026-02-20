@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Markdown Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#1e1e1e;
+  color:#cfcfcf;
+  height:100vh;
+}
+.topbar{
+  height:64px;
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  border-bottom:1px solid #2a2a2a;
+}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.burger{font-size:20px}
+.logo{letter-spacing:2px;font-weight:600}
+.topbar-center{display:flex;align-items:center;gap:10px}
+.doc-label{font-size:11px;opacity:.6}
+.doc-name{font-size:14px}
+.save-btn{
+  background:#ff784f;
+  color:#111;
+  border:none;
+  padding:10px 16px;
+  border-radius:6px;
+  font-weight:600;
+}
+.container{
+  display:flex;
+  height:calc(100vh - 64px);
+}
+.editor,.preview{
+  width:50%;
+  display:flex;
+  flex-direction:column;
+}
+.editor{border-right:1px solid #2a2a2a}
+.panel-header{
+  background:#181818;
+  padding:12px 16px;
+  font-size:12px;
+  letter-spacing:1px;
+  border-bottom:1px solid #2a2a2a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.editor pre{
+  padding:20px;
+  font-family:Consolas,monospace;
+  font-size:13px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow:auto;
+  height:100%;
+}
+.preview .content{
+  padding:28px;
+  overflow:auto;
+}
+.preview h1{font-size:32px;color:#fff;margin-bottom:16px}
+.preview h2{margin:32px 0 12px;color:#fff}
+.preview h3{margin-top:28px;color:#fff}
+.preview p,.preview li{
+  font-size:15px;
+  line-height:1.7;
+}
+.preview ul,.preview ol{
+  margin-left:22px;
+  margin-bottom:20px;
+}
+blockquote{
+  margin:24px 0;
+  padding:16px 20px;
+  background:#242424;
+  border-left:4px solid #ff784f;
+  border-radius:4px;
+}
+blockquote a{color:#ff784f;text-decoration:none}
+code{
+  background:#2b2b2b;
+  padding:2px 6px;
+  border-radius:4px;
+  font-family:Consolas,monospace;
+  font-size:13px;
+}
+.code-block{
+  background:#2b2b2b;
+  padding:16px;
+  margin-top:12px;
+  border-radius:6px;
+  font-family:Consolas,monospace;
+  font-size:13px;
+  color:#e6e6e6;
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="burger">☰</div>
+    <span class="logo">MARKDOWN</span>
+  </div>
+
+  <div class="topbar-center">
+    <div>📄</div>
+    <div>
+      <div class="doc-label">Document Name</div>
+      <div class="doc-name">welcome.md</div>
+    </div>
+  </div>
+
+  <button class="save-btn"> Save Changes</button>
+</header>
+
+<main class="container">
+
+<section class="editor">
+<div class="panel-header">MARKDOWN</div>
+<pre>
+# Welcome to Markdown
+
+Markdown is a lightweight markup language that you can use to add formatting
+elements to plaintext text documents.
+
+## How to use this?
+
+1. Write markdown in the markdown editor window
+2. See the rendered markdown in the preview window
+
+### Features
+
+- Create headings, paragraphs, links, blockquotes, inline-code, code blocks, and lists
+- Name and save the document to access again later
+- Choose between Light or Dark mode depending on your preference
+
+> This is an example of a blockquote. If you would like to learn more about
+markdown syntax, you can visit this [markdown cheatsheet](https://www.markdownguide.org/cheat-sheet/).
+
+#### Headings
+
+To create a heading, add the hash sign (#) before the heading.
+
+##### Lists
+
+You can see examples of ordered and unordered lists above.
+
+###### Code Blocks
+
+This markdown editor allows for inline-code snippets, like this: &lt;p&gt;I'm inline&lt;/p&gt;.
+It also allows for larger code blocks like this:
+<pre>&lt;main&gt;
+  &lt;h1&gt;This is a larger code block&lt;/h1&gt;
+&lt;/main&gt;</pre>
+
+
+</pre>
+</section>
+
+<section class="preview">
+<div class="panel-header">PREVIEW <span>👁</span></div>
+
+<div class="content">
+<h1>Welcome to Markdown</h1>
+<p>Markdown is a lightweight markup language that you can use to add formatting elements to plaintext text documents.</p>
+
+<h2>How to use this?</h2>
+<ol>
+<li>Write markdown in the markdown editor window</li>
+<li>See the rendered markdown in the preview window</li>
+</ol>
+
+<h2>Features</h2>
+<ul>
+<li>Create headings, paragraphs, links, blockquotes, inline-code, code blocks, and lists</li>
+<li>Name and save the document to access again later</li>
+<li>Choose between Light or Dark mode depending on your preference</li>
+</ul>
+
+<blockquote>
+This is an example of a blockquote. If you would like to learn more about markdown syntax,
+you can visit this <a href="#">markdown cheatsheet</a>
+</blockquote>
+
+<h3>Headings</h3>
+<p>To create a heading, add the hash sign (#) before the heading.</p>
+
+<h3>Lists</h3>
+<p>You can see examples of ordered and unordered lists above.</p>
+
+<h3>Code Blocks</h3>
+<p>
+This markdown editor allows for inline-code snippets, like this:
+<code>&lt;p&gt;I'm inline&lt;/p&gt;</code>.
+It also allows for larger code blocks like this:
+</p>
+
+<pre class="code-block"><code>&lt;main&gt;
+  &lt;h1&gt;This is a larger code block&lt;/h1&gt;
+&lt;/main&gt;</code></pre>
+</div>
+</section>
+
+</main>
+</body>
+</html>
+
+
